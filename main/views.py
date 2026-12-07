@@ -3,4 +3,8 @@ from django.shortcuts import render
 
 
 def index(request):
-    return HttpResponse("<h1>Hello! My Django site is live.</h1>")
+    return render(request, "main/index.html")
+
+
+def greet(request, name):
+    return render(request, "main/greet.html", {"name": name.capitalize()})
